@@ -4,12 +4,11 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import io.github.bonigarcia.wdm.WebDriverManager;
+import utils.DriverFactory;
 
 import java.util.HashMap;
 
 public class BaseTest {
-
-    public static WebDriver driver;
 
     public void setup() {
 
@@ -17,15 +16,11 @@ public class BaseTest {
 
         ChromeOptions options = new ChromeOptions();
 
-        // Disable notifications & popups
         options.addArguments("--disable-notifications");
         options.addArguments("--disable-infobars");
         options.addArguments("--disable-save-password-bubble");
-
-        // Use fresh temporary profile (IMPORTANT)
         options.addArguments("--user-data-dir=/tmp/selenium-profile");
 
-        // Disable password manager completely
         HashMap<String, Object> prefs = new HashMap<>();
         prefs.put("credentials_enable_service", false);
         prefs.put("profile.password_manager_enabled", false);
@@ -33,11 +28,13 @@ public class BaseTest {
 
         options.setExperimentalOption("prefs", prefs);
 
-        driver = new ChromeDriver(options);
+        WebDriver driver = new ChromeDriver(options);
         driver.manage().window().maximize();
+
+        DriverFactory.setDriver(driver);
     }
 
     public void teardown() {
-        driver.quit();
+        DriverFactory.quitDriver();
     }
 }

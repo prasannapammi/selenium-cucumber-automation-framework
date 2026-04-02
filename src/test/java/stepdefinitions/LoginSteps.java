@@ -1,19 +1,19 @@
 package stepdefinitions;
 
-import base.BaseTest;
 import io.cucumber.java.en.*;
 import pages.LoginPage;
 import org.testng.Assert;
 import org.openqa.selenium.By;
+import utils.DriverFactory;
 
-public class LoginSteps extends BaseTest {
+public class LoginSteps {
 
     LoginPage loginPage;
 
     @Given("user is on login page")
     public void user_is_on_login_page() {
-        driver.get("https://www.saucedemo.com/");
-        loginPage = new LoginPage(driver);
+        DriverFactory.getDriver().get("https://www.saucedemo.com/");
+        loginPage = new LoginPage(DriverFactory.getDriver());
     }
 
     @When("user enters username and password")
@@ -23,7 +23,8 @@ public class LoginSteps extends BaseTest {
 
     @Then("user should see homepage")
     public void user_should_see_homepage() {
-        String currentUrl = driver.getCurrentUrl();
+        String currentUrl = DriverFactory.getDriver().getCurrentUrl();
+
         Assert.assertTrue(currentUrl.contains("inventory"),
                 "Login failed - user is not on homepage");
     }
@@ -39,5 +40,27 @@ public class LoginSteps extends BaseTest {
 
         Assert.assertTrue(errorMessage.contains("Username and password do not match"),
                 "Error message not displayed");
+    }
+    @When("user clicks login without entering credentials")
+    public void user_clicks_login_without_entering_credentials() {
+        loginPage.clickLogin();
+    }
+    @Then("user should see error message for empty fields")
+    public void user_should_see_error_for_empty_fields() {
+        String error = loginPage.getErrorMessage();
+
+        Assert.assertTrue(error.contains("Username is required"),
+                "Expected error message not displayed");
+    }
+    @When("user enters locked username and password")
+    public void user_enters_locked_user_credentials() {
+        loginPage.login("locked_out_user", "secret_sauce");
+    }
+    @Then("user should see locked user error message")
+    public void user_should_see_locked_user_error() {
+        String error = loginPage.getErrorMessage();
+
+        Assert.assertTrue(error.contains("locked out"),
+                "Locked user error not displayed");
     }
 }
