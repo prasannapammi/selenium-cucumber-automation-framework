@@ -1,0 +1,22 @@
+# Maven / build
+target/
+
+# IntelliJ
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Temporary Selenium profile (we used /tmp/selenium-profile)
+tmp/
+tmp/**
+
+# Logs / OS files / env
+*.log
+.env
+
+# Node / VSCode (if present)
+node_modules/
+.vscode/
+
